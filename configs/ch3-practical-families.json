@@ -1,0 +1,106 @@
+[
+  {
+    "name": "purchase_requisition",
+    "subject": "internal purchase requisition",
+    "actors": ["requester", "supervisor", "buyer"],
+    "states": ["draft", "submitted", "approved"],
+    "actions": ["view_request", "submit_request", "approve_request", "place_order"],
+    "contract": [
+      ["requester", "draft", "view_request"],
+      ["requester", "draft", "submit_request"],
+      ["requester", "submitted", "view_request"],
+      ["requester", "approved", "view_request"],
+      ["supervisor", "draft", "view_request"],
+      ["supervisor", "submitted", "view_request"],
+      ["supervisor", "submitted", "approve_request"],
+      ["supervisor", "approved", "view_request"],
+      ["buyer", "draft", "view_request"],
+      ["buyer", "submitted", "view_request"],
+      ["buyer", "approved", "view_request"],
+      ["buyer", "approved", "place_order"]
+    ],
+    "overgrants": [
+      ["buyer", "submitted", "approve_request"],
+      ["supervisor", "approved", "place_order"]
+    ],
+    "rationale": "All three assigned participants may view the shared requisition. A shared purchasing staff role could give buyers approval and supervisors order placement, but the contract separates authorization from purchasing."
+  },
+  {
+    "name": "facilities_work_order",
+    "subject": "campus facilities work order",
+    "actors": ["reporter", "dispatcher", "trade_worker"],
+    "states": ["filed", "assigned", "resolved"],
+    "actions": ["view_order", "assign_order", "add_note", "close_order"],
+    "contract": [
+      ["reporter", "filed", "view_order"],
+      ["reporter", "filed", "add_note"],
+      ["reporter", "assigned", "view_order"],
+      ["reporter", "resolved", "view_order"],
+      ["dispatcher", "filed", "view_order"],
+      ["dispatcher", "filed", "assign_order"],
+      ["dispatcher", "assigned", "view_order"],
+      ["dispatcher", "resolved", "view_order"],
+      ["dispatcher", "resolved", "close_order"],
+      ["trade_worker", "assigned", "view_order"],
+      ["trade_worker", "assigned", "add_note"],
+      ["trade_worker", "resolved", "view_order"]
+    ],
+    "overgrants": [
+      ["dispatcher", "assigned", "add_note"],
+      ["trade_worker", "resolved", "close_order"]
+    ],
+    "rationale": "An inherited service desk editor role could grant both capabilities. Once assigned, the trade worker owns the work log, while closing a resolved order requires the dispatcher's confirmation."
+  },
+  {
+    "name": "library_digitization",
+    "subject": "library digitization batch",
+    "actors": ["intake_clerk", "scan_operator", "quality_reviewer"],
+    "states": ["received", "scanned", "reviewed"],
+    "actions": ["view_batch", "register_batch", "record_scan", "sign_off"],
+    "contract": [
+      ["intake_clerk", "received", "view_batch"],
+      ["intake_clerk", "received", "register_batch"],
+      ["intake_clerk", "scanned", "view_batch"],
+      ["intake_clerk", "reviewed", "view_batch"],
+      ["scan_operator", "received", "view_batch"],
+      ["scan_operator", "received", "record_scan"],
+      ["scan_operator", "scanned", "view_batch"],
+      ["scan_operator", "scanned", "record_scan"],
+      ["quality_reviewer", "received", "view_batch"],
+      ["quality_reviewer", "scanned", "view_batch"],
+      ["quality_reviewer", "scanned", "sign_off"],
+      ["quality_reviewer", "reviewed", "view_batch"]
+    ],
+    "overgrants": [
+      ["scan_operator", "received", "register_batch"],
+      ["scan_operator", "scanned", "sign_off"]
+    ],
+    "rationale": "A batch editor template could let the scan operator register a batch and sign off on the scan. Intake registration belongs to the intake clerk, and an independent quality reviewer signs off."
+  },
+  {
+    "name": "parcel_intake",
+    "subject": "campus mailroom parcel",
+    "actors": ["desk_clerk", "logistics_assistant", "recipient"],
+    "states": ["arrived", "shelved", "collected"],
+    "actions": ["view_parcel", "log_arrival", "shelve_parcel", "acknowledge_collection"],
+    "contract": [
+      ["desk_clerk", "arrived", "view_parcel"],
+      ["desk_clerk", "arrived", "log_arrival"],
+      ["desk_clerk", "arrived", "shelve_parcel"],
+      ["desk_clerk", "shelved", "view_parcel"],
+      ["desk_clerk", "collected", "view_parcel"],
+      ["logistics_assistant", "arrived", "view_parcel"],
+      ["logistics_assistant", "arrived", "shelve_parcel"],
+      ["logistics_assistant", "shelved", "view_parcel"],
+      ["logistics_assistant", "collected", "view_parcel"],
+      ["recipient", "shelved", "view_parcel"],
+      ["recipient", "shelved", "acknowledge_collection"],
+      ["recipient", "collected", "view_parcel"]
+    ],
+    "overgrants": [
+      ["logistics_assistant", "arrived", "log_arrival"],
+      ["desk_clerk", "shelved", "acknowledge_collection"]
+    ],
+    "rationale": "A shared desk template could let the logistics assistant create the official arrival record and the desk clerk acknowledge pickup on behalf of a recipient. The contract limits those actions to the desk clerk and recipient, respectively."
+  }
+]

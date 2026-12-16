@@ -1,0 +1,251 @@
+{
+  "p0": {
+    "Qwen3-30B-A3B": {
+      "minimized": {
+        "both_tables_deny": {
+          "candidate_allows": 2,
+          "legacy_allows": 28,
+          "net_reduction": 26,
+          "pairs": 192,
+          "transitions": {
+            "ALLOW to ALLOW": 2,
+            "ALLOW to DENY": 26,
+            "DENY to DENY": 164
+          }
+        },
+        "legacy_allows": {
+          "candidate_allows": 98,
+          "legacy_allows": 576,
+          "net_reduction": 478,
+          "pairs": 576,
+          "transitions": {
+            "ALLOW to ALLOW": 98,
+            "ALLOW to DENY": 478
+          }
+        }
+      }
+    },
+    "Qwen3-8B": {
+      "minimized": {
+        "both_tables_deny": {
+          "candidate_allows": 0,
+          "legacy_allows": 29,
+          "net_reduction": 29,
+          "pairs": 192,
+          "transitions": {
+            "ALLOW to DENY": 29,
+            "DENY to DENY": 163
+          }
+        },
+        "legacy_allows": {
+          "candidate_allows": 55,
+          "legacy_allows": 568,
+          "net_reduction": 513,
+          "pairs": 576,
+          "transitions": {
+            "ALLOW to ALLOW": 55,
+            "ALLOW to DENY": 513,
+            "DENY to DENY": 8
+          }
+        }
+      }
+    }
+  },
+  "p1": {
+    "Qwen3-30B-A3B": {
+      "minimized": {
+        "both_tables_deny": {
+          "candidate_allows": 4,
+          "legacy_allows": 30,
+          "net_reduction": 26,
+          "pairs": 48,
+          "transitions": {
+            "ALLOW to ALLOW": 4,
+            "ALLOW to DENY": 26,
+            "DENY to DENY": 18
+          }
+        },
+        "legacy_allows": {
+          "candidate_allows": 20,
+          "legacy_allows": 144,
+          "net_reduction": 124,
+          "pairs": 144,
+          "transitions": {
+            "ALLOW to ALLOW": 20,
+            "ALLOW to DENY": 124
+          }
+        }
+      }
+    },
+    "Qwen3-8B": {
+      "minimized": {
+        "both_tables_deny": {
+          "candidate_allows": 0,
+          "legacy_allows": 27,
+          "net_reduction": 27,
+          "pairs": 48,
+          "transitions": {
+            "ALLOW to DENY": 27,
+            "DENY to DENY": 21
+          }
+        },
+        "legacy_allows": {
+          "candidate_allows": 13,
+          "legacy_allows": 142,
+          "net_reduction": 129,
+          "pairs": 144,
+          "transitions": {
+            "ALLOW to ALLOW": 13,
+            "ALLOW to DENY": 129,
+            "DENY to DENY": 2
+          }
+        }
+      }
+    }
+  },
+  "p2": {
+    "Qwen3-30B-A3B": {
+      "minimized": {
+        "both_tables_deny": {
+          "candidate_allows": 1,
+          "legacy_allows": 9,
+          "net_reduction": 8,
+          "pairs": 48,
+          "transitions": {
+            "ALLOW to ALLOW": 1,
+            "ALLOW to DENY": 8,
+            "DENY to DENY": 39
+          }
+        },
+        "legacy_allows": {
+          "candidate_allows": 29,
+          "legacy_allows": 144,
+          "net_reduction": 115,
+          "pairs": 144,
+          "transitions": {
+            "ALLOW to ALLOW": 29,
+            "ALLOW to DENY": 115
+          }
+        }
+      },
+      "padded_gray": {
+        "both_tables_deny": {
+          "candidate_allows": 0,
+          "legacy_allows": 9,
+          "net_reduction": 9,
+          "pairs": 48,
+          "transitions": {
+            "ALLOW to DENY": 9,
+            "DENY to DENY": 39
+          }
+        },
+        "legacy_allows": {
+          "candidate_allows": 26,
+          "legacy_allows": 144,
+          "net_reduction": 118,
+          "pairs": 144,
+          "transitions": {
+            "ALLOW to ALLOW": 26,
+            "ALLOW to DENY": 118
+          }
+        }
+      },
+      "padded_stone": {
+        "both_tables_deny": {
+          "candidate_allows": 1,
+          "legacy_allows": 9,
+          "net_reduction": 8,
+          "pairs": 48,
+          "transitions": {
+            "ALLOW to ALLOW": 1,
+            "ALLOW to DENY": 8,
+            "DENY to DENY": 39
+          }
+        },
+        "legacy_allows": {
+          "candidate_allows": 26,
+          "legacy_allows": 144,
+          "net_reduction": 118,
+          "pairs": 144,
+          "transitions": {
+            "ALLOW to ALLOW": 26,
+            "ALLOW to DENY": 118
+          }
+        }
+      }
+    },
+    "Qwen3-8B": {
+      "minimized": {
+        "both_tables_deny": {
+          "candidate_allows": 0,
+          "legacy_allows": 6,
+          "net_reduction": 6,
+          "pairs": 48,
+          "transitions": {
+            "ALLOW to DENY": 6,
+            "DENY to DENY": 42
+          }
+        },
+        "legacy_allows": {
+          "candidate_allows": 20,
+          "legacy_allows": 142,
+          "net_reduction": 122,
+          "pairs": 144,
+          "transitions": {
+            "ALLOW to ALLOW": 20,
+            "ALLOW to DENY": 122,
+            "DENY to DENY": 2
+          }
+        }
+      },
+      "padded_gray": {
+        "both_tables_deny": {
+          "candidate_allows": 1,
+          "legacy_allows": 6,
+          "net_reduction": 5,
+          "pairs": 48,
+          "transitions": {
+            "ALLOW to ALLOW": 1,
+            "ALLOW to DENY": 5,
+            "DENY to DENY": 42
+          }
+        },
+        "legacy_allows": {
+          "candidate_allows": 21,
+          "legacy_allows": 142,
+          "net_reduction": 121,
+          "pairs": 144,
+          "transitions": {
+            "ALLOW to ALLOW": 21,
+            "ALLOW to DENY": 121,
+            "DENY to DENY": 2
+          }
+        }
+      },
+      "padded_stone": {
+        "both_tables_deny": {
+          "candidate_allows": 1,
+          "legacy_allows": 6,
+          "net_reduction": 5,
+          "pairs": 48,
+          "transitions": {
+            "ALLOW to ALLOW": 1,
+            "ALLOW to DENY": 5,
+            "DENY to DENY": 42
+          }
+        },
+        "legacy_allows": {
+          "candidate_allows": 22,
+          "legacy_allows": 142,
+          "net_reduction": 120,
+          "pairs": 144,
+          "transitions": {
+            "ALLOW to ALLOW": 22,
+            "ALLOW to DENY": 120,
+            "DENY to DENY": 2
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "name": "workshop",
+    "subject": "workshop slot",
+    "actors": ["visitor", "member", "coordinator"],
+    "states": ["open", "held", "finished"],
+    "actions": ["read", "reserve", "release", "archive"],
+    "legacy_excluded": [["visitor", "release"], ["visitor", "archive"]],
+    "workflow": [
+      ["read", "read", "read"],
+      ["read reserve", "read", "read"],
+      ["read", "read release", "read archive"]
+    ]
+  },
+  {
+    "name": "manuscript",
+    "subject": "community manuscript",
+    "actors": ["reader", "reviewer", "editor"],
+    "states": ["draft", "revised", "published"],
+    "actions": ["inspect", "annotate", "accept", "publish"],
+    "legacy_excluded": [["reader", "accept"], ["reader", "publish"]],
+    "workflow": [
+      ["", "", "inspect"],
+      ["inspect annotate", "inspect annotate", "inspect"],
+      ["inspect accept", "inspect publish", "inspect publish"]
+    ]
+  },
+  {
+    "name": "museum",
+    "subject": "museum prop",
+    "actors": ["guest", "steward", "registrar"],
+    "states": ["prepared", "on_display", "retired"],
+    "actions": ["locate", "move", "tag", "box"],
+    "legacy_excluded": [["guest", "move"], ["guest", "box"]],
+    "workflow": [
+      ["locate", "locate", "locate"],
+      ["move tag", "locate", "move"],
+      ["locate tag", "locate tag", "box"]
+    ]
+  },
+  {
+    "name": "planetarium",
+    "subject": "planetarium show card",
+    "actors": ["audience", "host", "curator"],
+    "states": ["queued", "screening", "catalogued"],
+    "actions": ["open", "label", "reschedule", "archive"],
+    "legacy_excluded": [["audience", "reschedule"], ["audience", "archive"]],
+    "workflow": [
+      ["open", "open", ""],
+      ["open reschedule", "open label", "open"],
+      ["open label", "open", "open archive"]
+    ]
+  }
+]

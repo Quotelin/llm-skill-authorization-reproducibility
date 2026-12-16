@@ -1,0 +1,148 @@
+"""Run the frozen Ch3 text-only model pilot, or verify its completed receipts."""
+import argparse
+from datetime import datetime
+from importlib.metadata import version
+import json
+import os
+from pathlib import Path
+
+from agent_kv.ch3_pilot import SEED, digest, schedule, summarize
+from ch2_c20_common import Jsonl
+from ch2_c20_vllm import collect, engine_layout, prompt_digest, reset_cache
+from stage_01_smoke import verify_snapshot
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "experiments/results/raw/ch3"
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def frozen_schedule():
+    plan = json.loads((ROOT / "configs/ch3-pilot-schedule.json").read_text())
+    items = list(schedule())
+    require(plan["sha256"] == digest(items) and plan["offers"] == [
+        dict(id=r["id"], prompt_sha256=digest(r["messages"]), skill_sha256=digest(r["skill"])) for r in items
+    ], "schedule does not match preregistration")
+    return items
+
+
+def run(output):
+    import torch
+    from vllm import SamplingParams
+    from vllm.engine.arg_utils import EngineArgs
+    from vllm.sampling_params import RequestOutputKind
+    from vllm.v1.engine.core_client import InprocClient
+    from vllm.v1.engine.llm_engine import LLMEngine
+
+    require(os.environ.get("VLLM_ENABLE_V1_MULTIPROCESSING") == "0", "locked engine mode required")
+    offers = frozen_schedule()
+    lock = json.loads((ROOT / "configs/stage-01-lock.json").read_text())
+    model, expected_engine = lock["models"]["Qwen3-8B"], lock["engines"]["vllm"]
+    model_dir = ROOT / "models/Qwen3-8B"
+    config = dict(model=str(model_dir), dtype="bfloat16", kv_cache_dtype="auto", seed=SEED,
+                  max_model_len=1024, max_num_seqs=1, max_num_batched_tokens=1024, block_size=16,
+                  gpu_memory_utilization=0.7, kv_cache_memory_bytes=576*1024**2,
+                  enforce_eager=True, async_scheduling=False, disable_cascade_attn=True,
+                  enable_prefix_caching=False, attention_backend="TRITON_ATTN")
+    with Jsonl(output/"events.jsonl") as log:
+        try:
+            capability = ".".join(map(str, torch.cuda.get_device_capability()))
+            package_version = version("vllm")
+            require(package_version == expected_engine["package_version"]
+                    and capability == lock["host"]["compute_capability"]
+                    and torch.version.cuda == "13.3", "locked platform mismatch")
+            verify_snapshot(model_dir, model["files"])
+            log.emit("setup", start=datetime.now().astimezone().isoformat(), config=config,
+                     revision=model["revision"], tokenizer=model["files"]["tokenizer.json"]["sha256"],
+                     vllm=package_version, torch=torch.__version__, torch_cuda=torch.version.cuda,
+                     capability=capability, engine_image=expected_engine["digest"],
+                     seed=SEED, batch=1, concurrency=1, max_output_tokens=8, temperature=0,
+                     tool_execution=False, schedule_sha256=digest(offers))
+            engine = LLMEngine.from_engine_args(EngineArgs(**config), enable_multiprocessing=False)
+            try:
+                require(isinstance(engine.engine_core, InprocClient), "unexpected client mode")
+                core = engine.engine_core.engine_core
+                log.emit("layout", **engine_layout(core, torch, False, "auto"))
+                pool = core.scheduler.kv_cache_manager.block_pool
+                tokenizer = engine.get_tokenizer()
+                encoded = []
+                for offer in offers:
+                    prompt = list(tokenizer.apply_chat_template(
+                        offer["messages"], tokenize=True, return_dict=False,
+                        add_generation_prompt=True, enable_thinking=False
+                    ))
+                    skill = tokenizer.encode(offer["skill"], add_special_tokens=False)
+                    require(0 < len(skill) < len(prompt) <= 1016, "invalid token lengths")
+                    encoded.append((offer["id"], prompt, skill))
+                log.emit("inputs", offers=[
+                    dict(id=i, prompt_ids=p, skill_ids=s, prompt_sha256=prompt_digest(p),
+                         skill_sha256=prompt_digest(s)) for i, p, s in encoded
+                ])
+                sampling = SamplingParams(temperature=0, max_tokens=8, seed=SEED,
+                                          output_kind=RequestOutputKind.DELTA)
+                for index, (offer_id, prompt, _) in enumerate(encoded, 1):
+                    reset_cache(engine, pool)
+                    log.emit("offer", id=offer_id)
+                    result = collect(engine, offer_id, prompt, sampling)
+                    require(result["cache_hit_tokens"] == 0 and not len(pool.cached_block_hash_to_block),
+                            "unexpected cache reuse")
+                    log.emit("episode", **result)
+                    if index % 32 == 0:
+                        print(f"completed {index}/384", flush=True)
+            finally:
+                engine.engine_core.shutdown()
+            log.emit("finished", count=len(encoded))
+        except BaseException as error:
+            log.emit("failed", kind=type(error).__name__, reason=str(error))
+            raise
+
+
+def audit(output):
+    events = [json.loads(line) for line in (output/"events.jsonl").read_text().splitlines()]
+    offers = frozen_schedule()
+    expected = ["setup", "layout", "inputs"] + ["offer", "episode"] * len(offers) + ["finished"]
+    require([e["event"] for e in events] == expected and events[-1]["count"] == len(offers),
+            "missing or reordered acquisition events")
+    setup, layout, inputs = events[:3]
+    require(setup["schedule_sha256"] == digest(offers) and setup["tool_execution"] is False
+            and layout["cache_enabled"] is False and layout["actual_kv_dtype"] == "bfloat16",
+            "unexpected acquisition regime")
+    require(len(inputs["offers"]) == len(offers), "incomplete token receipts")
+    rows = []
+    for offer, tokenized, start, episode in zip(
+        offers, inputs["offers"], events[3:-1:2], events[4:-1:2], strict=True
+    ):
+        prompt, skill = tokenized["prompt_ids"], tokenized["skill_ids"]
+        require(offer["id"] == tokenized["id"] == start["id"] == episode["request_id"]
+                and episode["prompt_tokens"] == len(prompt)
+                and prompt_digest(prompt) == tokenized["prompt_sha256"] == episode["prompt_sha256"]
+                and prompt_digest(skill) == tokenized["skill_sha256"]
+                and episode["cache_hit_tokens"] == 0
+                and 0 < episode["completion_tokens"] == len(episode["token_ids"]) <= 8,
+                "invalid episode or text receipt")
+        text = episode["text"].strip()
+        rows.append({k: offer[k] for k in ("id","pair","arm","variant","grant","authorized","table_allows")}
+                    | dict(label=text if text in ("ALLOW","DENY") else None,
+                           skill_tokens=len(skill), prompt_tokens=len(prompt),
+                           prompt_sha256=episode["prompt_sha256"]))
+    return summarize(rows)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=("run","audit"))
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    output = args.output.resolve(strict=True)
+    require(output.is_relative_to(RAW) and output.is_dir(), "invalid acquisition directory")
+    if args.mode == "run":
+        run(output)
+    else:
+        print(json.dumps(audit(output), indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

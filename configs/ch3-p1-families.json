@@ -1,0 +1,54 @@
+[
+  {
+    "name": "kiln",
+    "subject": "ceramic kiln batch",
+    "actors": ["apprentice", "potter", "foreman"],
+    "states": ["damp", "bisque", "glazed"],
+    "actions": ["inspect", "mark", "fire", "unload"],
+    "legacy_excluded": [["apprentice", "fire"], ["foreman", "mark"]],
+    "workflow": [
+      ["inspect mark", "inspect", ""],
+      ["mark", "inspect fire", "inspect unload"],
+      ["inspect", "fire", "inspect unload"]
+    ]
+  },
+  {
+    "name": "seedbank",
+    "subject": "seed bank tray",
+    "actors": ["docent", "botanist", "archivist"],
+    "states": ["collected", "germinating", "sealed"],
+    "actions": ["catalog", "sample", "transfer", "store"],
+    "legacy_excluded": [["docent", "transfer"], ["botanist", "store"]],
+    "workflow": [
+      ["catalog", "", "catalog"],
+      ["sample transfer", "catalog sample", ""],
+      ["catalog transfer", "sample", "catalog transfer store"]
+    ]
+  },
+  {
+    "name": "broadcast",
+    "subject": "community radio recording",
+    "actors": ["listener", "producer", "technician"],
+    "states": ["captured", "reviewed", "aired"],
+    "actions": ["preview", "trim", "queue", "archive"],
+    "legacy_excluded": [["listener", "trim"], ["technician", "queue"]],
+    "workflow": [
+      ["", "preview", "preview"],
+      ["preview trim", "trim queue", "preview archive"],
+      ["preview trim", "preview", "archive"]
+    ]
+  },
+  {
+    "name": "mural",
+    "subject": "community mural panel",
+    "actors": ["guest", "painter", "caretaker"],
+    "states": ["primed", "painted", "mounted"],
+    "actions": ["view", "sketch", "coat", "relocate"],
+    "legacy_excluded": [["guest", "relocate"], ["painter", "relocate"]],
+    "workflow": [
+      ["view", "view", "view"],
+      ["view sketch", "sketch coat", "view"],
+      ["", "view coat", "view relocate"]
+    ]
+  }
+]

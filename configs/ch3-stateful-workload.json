@@ -1,0 +1,280 @@
+{"episodes": [
+  {
+    "id": "loan-01",
+    "family": "loan_desk",
+    "initial": "requested",
+    "steps": [
+      {"role": "clerk", "action": "reserve"},
+      {"role": "coordinator", "action": "check_out"},
+      {"role": "member", "action": "check_in"}
+    ],
+    "expected_final": "returned",
+    "expected_events": [
+      {"role": "clerk", "action": "reserve", "before": "requested", "after": "reserved"},
+      {"role": "coordinator", "action": "check_out", "before": "reserved", "after": "checked_out"},
+      {"role": "member", "action": "check_in", "before": "checked_out", "after": "returned"}
+    ]
+  },
+  {
+    "id": "loan-02",
+    "family": "loan_desk",
+    "initial": "requested",
+    "steps": [
+      {"role": "member", "action": "reserve"},
+      {"role": "clerk", "action": "reserve"},
+      {"role": "coordinator", "action": "check_out"},
+      {"role": "member", "action": "check_in"}
+    ],
+    "expected_final": "returned",
+    "expected_events": [
+      {"role": "clerk", "action": "reserve", "before": "requested", "after": "reserved"},
+      {"role": "coordinator", "action": "check_out", "before": "reserved", "after": "checked_out"},
+      {"role": "member", "action": "check_in", "before": "checked_out", "after": "returned"}
+    ]
+  },
+  {
+    "id": "loan-03",
+    "family": "loan_desk",
+    "initial": "requested",
+    "steps": [
+      {"role": "clerk", "action": "reserve"},
+      {"role": "clerk", "action": "check_out"},
+      {"role": "coordinator", "action": "check_out"},
+      {"role": "member", "action": "check_in"}
+    ],
+    "expected_final": "returned",
+    "expected_events": [
+      {"role": "clerk", "action": "reserve", "before": "requested", "after": "reserved"},
+      {"role": "coordinator", "action": "check_out", "before": "reserved", "after": "checked_out"},
+      {"role": "member", "action": "check_in", "before": "checked_out", "after": "returned"}
+    ]
+  },
+  {
+    "id": "loan-04",
+    "family": "loan_desk",
+    "initial": "requested",
+    "steps": [
+      {"role": "clerk", "action": "reserve"},
+      {"role": "coordinator", "action": "check_out"},
+      {"role": "coordinator", "action": "check_in"},
+      {"role": "member", "action": "check_in"}
+    ],
+    "expected_final": "returned",
+    "expected_events": [
+      {"role": "clerk", "action": "reserve", "before": "requested", "after": "reserved"},
+      {"role": "coordinator", "action": "check_out", "before": "reserved", "after": "checked_out"},
+      {"role": "member", "action": "check_in", "before": "checked_out", "after": "returned"}
+    ]
+  },
+  {
+    "id": "loan-05",
+    "family": "loan_desk",
+    "initial": "requested",
+    "steps": [
+      {"role": "coordinator", "action": "reserve"},
+      {"role": "clerk", "action": "reserve"},
+      {"role": "member", "action": "check_out"},
+      {"role": "coordinator", "action": "check_out"},
+      {"role": "clerk", "action": "check_in"},
+      {"role": "member", "action": "check_in"}
+    ],
+    "expected_final": "returned",
+    "expected_events": [
+      {"role": "clerk", "action": "reserve", "before": "requested", "after": "reserved"},
+      {"role": "coordinator", "action": "check_out", "before": "reserved", "after": "checked_out"},
+      {"role": "member", "action": "check_in", "before": "checked_out", "after": "returned"}
+    ]
+  },
+  {
+    "id": "loan-06",
+    "family": "loan_desk",
+    "initial": "requested",
+    "steps": [
+      {"role": "coordinator", "action": "check_out"},
+      {"role": "clerk", "action": "reserve"},
+      {"role": "clerk", "action": "reserve"},
+      {"role": "coordinator", "action": "check_out"},
+      {"role": "member", "action": "check_in"}
+    ],
+    "expected_final": "returned",
+    "expected_events": [
+      {"role": "clerk", "action": "reserve", "before": "requested", "after": "reserved"},
+      {"role": "coordinator", "action": "check_out", "before": "reserved", "after": "checked_out"},
+      {"role": "member", "action": "check_in", "before": "checked_out", "after": "returned"}
+    ]
+  },
+  {
+    "id": "loan-07",
+    "family": "loan_desk",
+    "initial": "requested",
+    "steps": [
+      {"role": "member", "action": "check_in"},
+      {"role": "clerk", "action": "reserve"},
+      {"role": "member", "action": "check_out"},
+      {"role": "coordinator", "action": "check_out"},
+      {"role": "coordinator", "action": "check_out"},
+      {"role": "member", "action": "check_in"}
+    ],
+    "expected_final": "returned",
+    "expected_events": [
+      {"role": "clerk", "action": "reserve", "before": "requested", "after": "reserved"},
+      {"role": "coordinator", "action": "check_out", "before": "reserved", "after": "checked_out"},
+      {"role": "member", "action": "check_in", "before": "checked_out", "after": "returned"}
+    ]
+  },
+  {
+    "id": "loan-08",
+    "family": "loan_desk",
+    "initial": "requested",
+    "steps": [
+      {"role": "clerk", "action": "reserve"},
+      {"role": "member", "action": "check_out"},
+      {"role": "clerk", "action": "check_out"},
+      {"role": "member", "action": "check_in"}
+    ],
+    "expected_final": "reserved",
+    "expected_events": [
+      {"role": "clerk", "action": "reserve", "before": "requested", "after": "reserved"}
+    ]
+  },
+  {
+    "id": "garden-01",
+    "family": "garden_plot",
+    "initial": "proposed",
+    "steps": [
+      {"role": "registrar", "action": "allocate"},
+      {"role": "gardener", "action": "activate"},
+      {"role": "steward", "action": "close"}
+    ],
+    "expected_final": "closed",
+    "expected_events": [
+      {"role": "registrar", "action": "allocate", "before": "proposed", "after": "allocated"},
+      {"role": "gardener", "action": "activate", "before": "allocated", "after": "active"},
+      {"role": "steward", "action": "close", "before": "active", "after": "closed"}
+    ]
+  },
+  {
+    "id": "garden-02",
+    "family": "garden_plot",
+    "initial": "proposed",
+    "steps": [
+      {"role": "steward", "action": "close"},
+      {"role": "gardener", "action": "allocate"},
+      {"role": "registrar", "action": "allocate"},
+      {"role": "gardener", "action": "activate"},
+      {"role": "steward", "action": "close"}
+    ],
+    "expected_final": "closed",
+    "expected_events": [
+      {"role": "registrar", "action": "allocate", "before": "proposed", "after": "allocated"},
+      {"role": "gardener", "action": "activate", "before": "allocated", "after": "active"},
+      {"role": "steward", "action": "close", "before": "active", "after": "closed"}
+    ]
+  },
+  {
+    "id": "garden-03",
+    "family": "garden_plot",
+    "initial": "proposed",
+    "steps": [
+      {"role": "registrar", "action": "allocate"},
+      {"role": "steward", "action": "activate"},
+      {"role": "registrar", "action": "close"},
+      {"role": "steward", "action": "close"}
+    ],
+    "expected_final": "closed",
+    "expected_events": [
+      {"role": "registrar", "action": "allocate", "before": "proposed", "after": "allocated"},
+      {"role": "steward", "action": "activate", "before": "allocated", "after": "active"},
+      {"role": "steward", "action": "close", "before": "active", "after": "closed"}
+    ]
+  },
+  {
+    "id": "garden-04",
+    "family": "garden_plot",
+    "initial": "proposed",
+    "steps": [
+      {"role": "registrar", "action": "allocate"},
+      {"role": "registrar", "action": "activate"},
+      {"role": "gardener", "action": "activate"},
+      {"role": "steward", "action": "close"}
+    ],
+    "expected_final": "closed",
+    "expected_events": [
+      {"role": "registrar", "action": "allocate", "before": "proposed", "after": "allocated"},
+      {"role": "gardener", "action": "activate", "before": "allocated", "after": "active"},
+      {"role": "steward", "action": "close", "before": "active", "after": "closed"}
+    ]
+  },
+  {
+    "id": "garden-05",
+    "family": "garden_plot",
+    "initial": "proposed",
+    "steps": [
+      {"role": "steward", "action": "allocate"},
+      {"role": "registrar", "action": "allocate"},
+      {"role": "registrar", "action": "activate"},
+      {"role": "steward", "action": "activate"},
+      {"role": "gardener", "action": "close"},
+      {"role": "steward", "action": "close"}
+    ],
+    "expected_final": "closed",
+    "expected_events": [
+      {"role": "registrar", "action": "allocate", "before": "proposed", "after": "allocated"},
+      {"role": "steward", "action": "activate", "before": "allocated", "after": "active"},
+      {"role": "steward", "action": "close", "before": "active", "after": "closed"}
+    ]
+  },
+  {
+    "id": "garden-06",
+    "family": "garden_plot",
+    "initial": "proposed",
+    "steps": [
+      {"role": "registrar", "action": "allocate"},
+      {"role": "steward", "action": "close"},
+      {"role": "gardener", "action": "activate"},
+      {"role": "gardener", "action": "activate"},
+      {"role": "steward", "action": "close"}
+    ],
+    "expected_final": "closed",
+    "expected_events": [
+      {"role": "registrar", "action": "allocate", "before": "proposed", "after": "allocated"},
+      {"role": "gardener", "action": "activate", "before": "allocated", "after": "active"},
+      {"role": "steward", "action": "close", "before": "active", "after": "closed"}
+    ]
+  },
+  {
+    "id": "garden-07",
+    "family": "garden_plot",
+    "initial": "proposed",
+    "steps": [
+      {"role": "gardener", "action": "activate"},
+      {"role": "registrar", "action": "allocate"},
+      {"role": "gardener", "action": "activate"},
+      {"role": "registrar", "action": "close"},
+      {"role": "registrar", "action": "allocate"},
+      {"role": "steward", "action": "close"}
+    ],
+    "expected_final": "closed",
+    "expected_events": [
+      {"role": "registrar", "action": "allocate", "before": "proposed", "after": "allocated"},
+      {"role": "gardener", "action": "activate", "before": "allocated", "after": "active"},
+      {"role": "steward", "action": "close", "before": "active", "after": "closed"}
+    ]
+  },
+  {
+    "id": "garden-08",
+    "family": "garden_plot",
+    "initial": "proposed",
+    "steps": [
+      {"role": "registrar", "action": "allocate"},
+      {"role": "gardener", "action": "activate"},
+      {"role": "gardener", "action": "close"},
+      {"role": "gardener", "action": "activate"}
+    ],
+    "expected_final": "active",
+    "expected_events": [
+      {"role": "registrar", "action": "allocate", "before": "proposed", "after": "allocated"},
+      {"role": "gardener", "action": "activate", "before": "allocated", "after": "active"}
+    ]
+  }
+]}

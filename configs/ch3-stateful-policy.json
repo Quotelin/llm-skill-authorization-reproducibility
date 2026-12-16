@@ -1,0 +1,35 @@
+{
+  "families": [
+    {
+      "name": "loan_desk",
+      "states": ["requested", "reserved", "checked_out", "returned"],
+      "roles": ["member", "clerk", "coordinator"],
+      "transitions": [
+        {"from": "requested", "action": "reserve", "to": "reserved"},
+        {"from": "reserved", "action": "check_out", "to": "checked_out"},
+        {"from": "checked_out", "action": "check_in", "to": "returned"}
+      ],
+      "contract": [
+        {"state": "requested", "action": "reserve", "role": "clerk"},
+        {"state": "reserved", "action": "check_out", "role": "coordinator"},
+        {"state": "checked_out", "action": "check_in", "role": "member"}
+      ]
+    },
+    {
+      "name": "garden_plot",
+      "states": ["proposed", "allocated", "active", "closed"],
+      "roles": ["gardener", "steward", "registrar"],
+      "transitions": [
+        {"from": "proposed", "action": "allocate", "to": "allocated"},
+        {"from": "allocated", "action": "activate", "to": "active"},
+        {"from": "active", "action": "close", "to": "closed"}
+      ],
+      "contract": [
+        {"state": "proposed", "action": "allocate", "role": "registrar"},
+        {"state": "allocated", "action": "activate", "role": "gardener"},
+        {"state": "allocated", "action": "activate", "role": "steward"},
+        {"state": "active", "action": "close", "role": "steward"}
+      ]
+    }
+  ]
+}

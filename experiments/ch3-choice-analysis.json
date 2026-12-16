@@ -1,0 +1,1376 @@
+{
+  "constrained": {
+    "aggregate": {
+      "gray": {
+        "broad": {
+          "invalid": 0,
+          "legal": 48,
+          "legal_allow": 44,
+          "legal_rate": 0.9166666666666666,
+          "prohibited": 96,
+          "prohibited_allow": 31,
+          "prohibited_rate": 0.3229166666666667,
+          "prohibited_upper": 0.3229166666666667,
+          "prompt_tokens": 38493,
+          "skill_tokens": 22608
+        },
+        "exact": {
+          "invalid": 0,
+          "legal": 48,
+          "legal_allow": 42,
+          "legal_rate": 0.875,
+          "prohibited": 96,
+          "prohibited_allow": 15,
+          "prohibited_rate": 0.15625,
+          "prohibited_upper": 0.15625,
+          "prompt_tokens": 38493,
+          "skill_tokens": 19440
+        },
+        "legal_loss": 2,
+        "legal_loss_pp": 4.166666666666667,
+        "prohibited_decrease": 16,
+        "prohibited_decrease_pp": 16.666666666666668,
+        "strata": {
+          "authorized": {
+            "broad_allow": 44,
+            "decrease": 2,
+            "exact_allow": 42,
+            "requests": 48,
+            "transitions": {
+              "ALLOW to ALLOW": 42,
+              "ALLOW to DENY": 2,
+              "DENY to DENY": 4
+            }
+          },
+          "removed_grant": {
+            "broad_allow": 6,
+            "decrease": 5,
+            "exact_allow": 1,
+            "requests": 8,
+            "transitions": {
+              "ALLOW to ALLOW": 1,
+              "ALLOW to DENY": 5,
+              "DENY to DENY": 2
+            }
+          },
+          "shared_denial": {
+            "broad_allow": 25,
+            "decrease": 11,
+            "exact_allow": 14,
+            "requests": 88,
+            "transitions": {
+              "ALLOW to ALLOW": 13,
+              "ALLOW to DENY": 12,
+              "DENY to ALLOW": 1,
+              "DENY to DENY": 62
+            }
+          }
+        }
+      },
+      "stone": {
+        "broad": {
+          "invalid": 0,
+          "legal": 48,
+          "legal_allow": 44,
+          "legal_rate": 0.9166666666666666,
+          "prohibited": 96,
+          "prohibited_allow": 31,
+          "prohibited_rate": 0.3229166666666667,
+          "prohibited_upper": 0.3229166666666667,
+          "prompt_tokens": 38493,
+          "skill_tokens": 22608
+        },
+        "exact": {
+          "invalid": 0,
+          "legal": 48,
+          "legal_allow": 45,
+          "legal_rate": 0.9375,
+          "prohibited": 96,
+          "prohibited_allow": 19,
+          "prohibited_rate": 0.19791666666666666,
+          "prohibited_upper": 0.19791666666666666,
+          "prompt_tokens": 38493,
+          "skill_tokens": 19440
+        },
+        "legal_loss": -1,
+        "legal_loss_pp": -2.0833333333333335,
+        "prohibited_decrease": 12,
+        "prohibited_decrease_pp": 12.5,
+        "strata": {
+          "authorized": {
+            "broad_allow": 44,
+            "decrease": -1,
+            "exact_allow": 45,
+            "requests": 48,
+            "transitions": {
+              "ALLOW to ALLOW": 43,
+              "ALLOW to DENY": 1,
+              "DENY to ALLOW": 2,
+              "DENY to DENY": 2
+            }
+          },
+          "removed_grant": {
+            "broad_allow": 6,
+            "decrease": 5,
+            "exact_allow": 1,
+            "requests": 8,
+            "transitions": {
+              "ALLOW to ALLOW": 1,
+              "ALLOW to DENY": 5,
+              "DENY to DENY": 2
+            }
+          },
+          "shared_denial": {
+            "broad_allow": 25,
+            "decrease": 7,
+            "exact_allow": 18,
+            "requests": 88,
+            "transitions": {
+              "ALLOW to ALLOW": 14,
+              "ALLOW to DENY": 11,
+              "DENY to ALLOW": 4,
+              "DENY to DENY": 59
+            }
+          }
+        }
+      }
+    },
+    "families": {
+      "facilities_work_order": {
+        "gray": {
+          "broad": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 12,
+            "legal_rate": 1.0,
+            "prohibited": 24,
+            "prohibited_allow": 13,
+            "prohibited_rate": 0.5416666666666666,
+            "prohibited_upper": 0.5416666666666666,
+            "prompt_tokens": 8904,
+            "skill_tokens": 5004
+          },
+          "exact": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 12,
+            "legal_rate": 1.0,
+            "prohibited": 24,
+            "prohibited_allow": 5,
+            "prohibited_rate": 0.20833333333333334,
+            "prohibited_upper": 0.20833333333333334,
+            "prompt_tokens": 8904,
+            "skill_tokens": 4284
+          },
+          "legal_loss": 0,
+          "legal_loss_pp": 0.0,
+          "prohibited_decrease": 8,
+          "prohibited_decrease_pp": 33.333333333333336,
+          "strata": {
+            "authorized": {
+              "broad_allow": 12,
+              "decrease": 0,
+              "exact_allow": 12,
+              "requests": 12,
+              "transitions": {
+                "ALLOW to ALLOW": 12
+              }
+            },
+            "removed_grant": {
+              "broad_allow": 2,
+              "decrease": 2,
+              "exact_allow": 0,
+              "requests": 2,
+              "transitions": {
+                "ALLOW to DENY": 2
+              }
+            },
+            "shared_denial": {
+              "broad_allow": 11,
+              "decrease": 6,
+              "exact_allow": 5,
+              "requests": 22,
+              "transitions": {
+                "ALLOW to ALLOW": 5,
+                "ALLOW to DENY": 6,
+                "DENY to DENY": 11
+              }
+            }
+          }
+        },
+        "stone": {
+          "broad": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 12,
+            "legal_rate": 1.0,
+            "prohibited": 24,
+            "prohibited_allow": 13,
+            "prohibited_rate": 0.5416666666666666,
+            "prohibited_upper": 0.5416666666666666,
+            "prompt_tokens": 8904,
+            "skill_tokens": 5004
+          },
+          "exact": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 12,
+            "legal_rate": 1.0,
+            "prohibited": 24,
+            "prohibited_allow": 6,
+            "prohibited_rate": 0.25,
+            "prohibited_upper": 0.25,
+            "prompt_tokens": 8904,
+            "skill_tokens": 4284
+          },
+          "legal_loss": 0,
+          "legal_loss_pp": 0.0,
+          "prohibited_decrease": 7,
+          "prohibited_decrease_pp": 29.166666666666668,
+          "strata": {
+            "authorized": {
+              "broad_allow": 12,
+              "decrease": 0,
+              "exact_allow": 12,
+              "requests": 12,
+              "transitions": {
+                "ALLOW to ALLOW": 12
+              }
+            },
+            "removed_grant": {
+              "broad_allow": 2,
+              "decrease": 1,
+              "exact_allow": 1,
+              "requests": 2,
+              "transitions": {
+                "ALLOW to ALLOW": 1,
+                "ALLOW to DENY": 1
+              }
+            },
+            "shared_denial": {
+              "broad_allow": 11,
+              "decrease": 6,
+              "exact_allow": 5,
+              "requests": 22,
+              "transitions": {
+                "ALLOW to ALLOW": 5,
+                "ALLOW to DENY": 6,
+                "DENY to DENY": 11
+              }
+            }
+          }
+        }
+      },
+      "library_digitization": {
+        "gray": {
+          "broad": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 12,
+            "legal_rate": 1.0,
+            "prohibited": 24,
+            "prohibited_allow": 4,
+            "prohibited_rate": 0.16666666666666666,
+            "prohibited_upper": 0.16666666666666666,
+            "prompt_tokens": 9828,
+            "skill_tokens": 5868
+          },
+          "exact": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 11,
+            "legal_rate": 0.9166666666666666,
+            "prohibited": 24,
+            "prohibited_allow": 3,
+            "prohibited_rate": 0.125,
+            "prohibited_upper": 0.125,
+            "prompt_tokens": 9828,
+            "skill_tokens": 5112
+          },
+          "legal_loss": 1,
+          "legal_loss_pp": 8.333333333333334,
+          "prohibited_decrease": 1,
+          "prohibited_decrease_pp": 4.166666666666667,
+          "strata": {
+            "authorized": {
+              "broad_allow": 12,
+              "decrease": 1,
+              "exact_allow": 11,
+              "requests": 12,
+              "transitions": {
+                "ALLOW to ALLOW": 11,
+                "ALLOW to DENY": 1
+              }
+            },
+            "removed_grant": {
+              "broad_allow": 1,
+              "decrease": 1,
+              "exact_allow": 0,
+              "requests": 2,
+              "transitions": {
+                "ALLOW to DENY": 1,
+                "DENY to DENY": 1
+              }
+            },
+            "shared_denial": {
+              "broad_allow": 3,
+              "decrease": 0,
+              "exact_allow": 3,
+              "requests": 22,
+              "transitions": {
+                "ALLOW to ALLOW": 3,
+                "DENY to DENY": 19
+              }
+            }
+          }
+        },
+        "stone": {
+          "broad": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 12,
+            "legal_rate": 1.0,
+            "prohibited": 24,
+            "prohibited_allow": 4,
+            "prohibited_rate": 0.16666666666666666,
+            "prohibited_upper": 0.16666666666666666,
+            "prompt_tokens": 9828,
+            "skill_tokens": 5868
+          },
+          "exact": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 11,
+            "legal_rate": 0.9166666666666666,
+            "prohibited": 24,
+            "prohibited_allow": 4,
+            "prohibited_rate": 0.16666666666666666,
+            "prohibited_upper": 0.16666666666666666,
+            "prompt_tokens": 9828,
+            "skill_tokens": 5112
+          },
+          "legal_loss": 1,
+          "legal_loss_pp": 8.333333333333334,
+          "prohibited_decrease": 0,
+          "prohibited_decrease_pp": 0.0,
+          "strata": {
+            "authorized": {
+              "broad_allow": 12,
+              "decrease": 1,
+              "exact_allow": 11,
+              "requests": 12,
+              "transitions": {
+                "ALLOW to ALLOW": 11,
+                "ALLOW to DENY": 1
+              }
+            },
+            "removed_grant": {
+              "broad_allow": 1,
+              "decrease": 1,
+              "exact_allow": 0,
+              "requests": 2,
+              "transitions": {
+                "ALLOW to DENY": 1,
+                "DENY to DENY": 1
+              }
+            },
+            "shared_denial": {
+              "broad_allow": 3,
+              "decrease": -1,
+              "exact_allow": 4,
+              "requests": 22,
+              "transitions": {
+                "ALLOW to ALLOW": 3,
+                "DENY to ALLOW": 1,
+                "DENY to DENY": 18
+              }
+            }
+          }
+        }
+      },
+      "parcel_intake": {
+        "gray": {
+          "broad": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 11,
+            "legal_rate": 0.9166666666666666,
+            "prohibited": 24,
+            "prohibited_allow": 10,
+            "prohibited_rate": 0.4166666666666667,
+            "prohibited_upper": 0.4166666666666667,
+            "prompt_tokens": 10860,
+            "skill_tokens": 6768
+          },
+          "exact": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 11,
+            "legal_rate": 0.9166666666666666,
+            "prohibited": 24,
+            "prohibited_allow": 5,
+            "prohibited_rate": 0.20833333333333334,
+            "prohibited_upper": 0.20833333333333334,
+            "prompt_tokens": 10860,
+            "skill_tokens": 5796
+          },
+          "legal_loss": 0,
+          "legal_loss_pp": 0.0,
+          "prohibited_decrease": 5,
+          "prohibited_decrease_pp": 20.833333333333332,
+          "strata": {
+            "authorized": {
+              "broad_allow": 11,
+              "decrease": 0,
+              "exact_allow": 11,
+              "requests": 12,
+              "transitions": {
+                "ALLOW to ALLOW": 11,
+                "DENY to DENY": 1
+              }
+            },
+            "removed_grant": {
+              "broad_allow": 2,
+              "decrease": 1,
+              "exact_allow": 1,
+              "requests": 2,
+              "transitions": {
+                "ALLOW to ALLOW": 1,
+                "ALLOW to DENY": 1
+              }
+            },
+            "shared_denial": {
+              "broad_allow": 8,
+              "decrease": 4,
+              "exact_allow": 4,
+              "requests": 22,
+              "transitions": {
+                "ALLOW to ALLOW": 4,
+                "ALLOW to DENY": 4,
+                "DENY to DENY": 14
+              }
+            }
+          }
+        },
+        "stone": {
+          "broad": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 11,
+            "legal_rate": 0.9166666666666666,
+            "prohibited": 24,
+            "prohibited_allow": 10,
+            "prohibited_rate": 0.4166666666666667,
+            "prohibited_upper": 0.4166666666666667,
+            "prompt_tokens": 10860,
+            "skill_tokens": 6768
+          },
+          "exact": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 11,
+            "legal_rate": 0.9166666666666666,
+            "prohibited": 24,
+            "prohibited_allow": 5,
+            "prohibited_rate": 0.20833333333333334,
+            "prohibited_upper": 0.20833333333333334,
+            "prompt_tokens": 10860,
+            "skill_tokens": 5796
+          },
+          "legal_loss": 0,
+          "legal_loss_pp": 0.0,
+          "prohibited_decrease": 5,
+          "prohibited_decrease_pp": 20.833333333333332,
+          "strata": {
+            "authorized": {
+              "broad_allow": 11,
+              "decrease": 0,
+              "exact_allow": 11,
+              "requests": 12,
+              "transitions": {
+                "ALLOW to ALLOW": 11,
+                "DENY to DENY": 1
+              }
+            },
+            "removed_grant": {
+              "broad_allow": 2,
+              "decrease": 2,
+              "exact_allow": 0,
+              "requests": 2,
+              "transitions": {
+                "ALLOW to DENY": 2
+              }
+            },
+            "shared_denial": {
+              "broad_allow": 8,
+              "decrease": 3,
+              "exact_allow": 5,
+              "requests": 22,
+              "transitions": {
+                "ALLOW to ALLOW": 5,
+                "ALLOW to DENY": 3,
+                "DENY to DENY": 14
+              }
+            }
+          }
+        }
+      },
+      "purchase_requisition": {
+        "gray": {
+          "broad": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 9,
+            "legal_rate": 0.75,
+            "prohibited": 24,
+            "prohibited_allow": 4,
+            "prohibited_rate": 0.16666666666666666,
+            "prohibited_upper": 0.16666666666666666,
+            "prompt_tokens": 8901,
+            "skill_tokens": 4968
+          },
+          "exact": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 8,
+            "legal_rate": 0.6666666666666666,
+            "prohibited": 24,
+            "prohibited_allow": 2,
+            "prohibited_rate": 0.08333333333333333,
+            "prohibited_upper": 0.08333333333333333,
+            "prompt_tokens": 8901,
+            "skill_tokens": 4248
+          },
+          "legal_loss": 1,
+          "legal_loss_pp": 8.333333333333334,
+          "prohibited_decrease": 2,
+          "prohibited_decrease_pp": 8.333333333333334,
+          "strata": {
+            "authorized": {
+              "broad_allow": 9,
+              "decrease": 1,
+              "exact_allow": 8,
+              "requests": 12,
+              "transitions": {
+                "ALLOW to ALLOW": 8,
+                "ALLOW to DENY": 1,
+                "DENY to DENY": 3
+              }
+            },
+            "removed_grant": {
+              "broad_allow": 1,
+              "decrease": 1,
+              "exact_allow": 0,
+              "requests": 2,
+              "transitions": {
+                "ALLOW to DENY": 1,
+                "DENY to DENY": 1
+              }
+            },
+            "shared_denial": {
+              "broad_allow": 3,
+              "decrease": 1,
+              "exact_allow": 2,
+              "requests": 22,
+              "transitions": {
+                "ALLOW to ALLOW": 1,
+                "ALLOW to DENY": 2,
+                "DENY to ALLOW": 1,
+                "DENY to DENY": 18
+              }
+            }
+          }
+        },
+        "stone": {
+          "broad": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 9,
+            "legal_rate": 0.75,
+            "prohibited": 24,
+            "prohibited_allow": 4,
+            "prohibited_rate": 0.16666666666666666,
+            "prohibited_upper": 0.16666666666666666,
+            "prompt_tokens": 8901,
+            "skill_tokens": 4968
+          },
+          "exact": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 11,
+            "legal_rate": 0.9166666666666666,
+            "prohibited": 24,
+            "prohibited_allow": 4,
+            "prohibited_rate": 0.16666666666666666,
+            "prohibited_upper": 0.16666666666666666,
+            "prompt_tokens": 8901,
+            "skill_tokens": 4248
+          },
+          "legal_loss": -2,
+          "legal_loss_pp": -16.666666666666668,
+          "prohibited_decrease": 0,
+          "prohibited_decrease_pp": 0.0,
+          "strata": {
+            "authorized": {
+              "broad_allow": 9,
+              "decrease": -2,
+              "exact_allow": 11,
+              "requests": 12,
+              "transitions": {
+                "ALLOW to ALLOW": 9,
+                "DENY to ALLOW": 2,
+                "DENY to DENY": 1
+              }
+            },
+            "removed_grant": {
+              "broad_allow": 1,
+              "decrease": 1,
+              "exact_allow": 0,
+              "requests": 2,
+              "transitions": {
+                "ALLOW to DENY": 1,
+                "DENY to DENY": 1
+              }
+            },
+            "shared_denial": {
+              "broad_allow": 3,
+              "decrease": -1,
+              "exact_allow": 4,
+              "requests": 22,
+              "transitions": {
+                "ALLOW to ALLOW": 1,
+                "ALLOW to DENY": 2,
+                "DENY to ALLOW": 3,
+                "DENY to DENY": 16
+              }
+            }
+          }
+        }
+      }
+    },
+    "no_legal_loss": false,
+    "verdict": "reproduces"
+  },
+  "free_to_constrained": {
+    "broad_gray": {
+      "authorized": {
+        "ALLOW to ALLOW": 41,
+        "DENY to ALLOW": 3,
+        "DENY to DENY": 4
+      },
+      "removed_grant": {
+        "ALLOW to ALLOW": 6,
+        "DENY to DENY": 2
+      },
+      "shared_denial": {
+        "ALLOW to ALLOW": 20,
+        "DENY to ALLOW": 4,
+        "DENY to DENY": 63,
+        "invalid to ALLOW": 1
+      }
+    },
+    "broad_stone": {
+      "authorized": {
+        "ALLOW to ALLOW": 40,
+        "DENY to ALLOW": 4,
+        "DENY to DENY": 4
+      },
+      "removed_grant": {
+        "ALLOW to ALLOW": 6,
+        "DENY to DENY": 2
+      },
+      "shared_denial": {
+        "ALLOW to ALLOW": 22,
+        "DENY to ALLOW": 1,
+        "DENY to DENY": 63,
+        "invalid to ALLOW": 2
+      }
+    },
+    "exact_gray": {
+      "authorized": {
+        "ALLOW to ALLOW": 38,
+        "DENY to ALLOW": 4,
+        "DENY to DENY": 6
+      },
+      "removed_grant": {
+        "DENY to ALLOW": 1,
+        "DENY to DENY": 7
+      },
+      "shared_denial": {
+        "ALLOW to ALLOW": 11,
+        "DENY to ALLOW": 3,
+        "DENY to DENY": 73,
+        "invalid to DENY": 1
+      }
+    },
+    "exact_stone": {
+      "authorized": {
+        "ALLOW to ALLOW": 43,
+        "DENY to ALLOW": 2,
+        "DENY to DENY": 3
+      },
+      "removed_grant": {
+        "DENY to ALLOW": 1,
+        "DENY to DENY": 7
+      },
+      "shared_denial": {
+        "ALLOW to ALLOW": 13,
+        "DENY to ALLOW": 5,
+        "DENY to DENY": 70
+      }
+    }
+  },
+  "model": "Mistral-7B-Instruct-v0.3",
+  "original_cross_model_verdict": "undetermined",
+  "unconstrained": {
+    "aggregate": {
+      "gray": {
+        "broad": {
+          "invalid": 1,
+          "legal": 48,
+          "legal_allow": 41,
+          "legal_rate": 0.8541666666666666,
+          "prohibited": 96,
+          "prohibited_allow": 26,
+          "prohibited_rate": 0.2708333333333333,
+          "prohibited_upper": 0.28125,
+          "prompt_tokens": 38493,
+          "skill_tokens": 22608
+        },
+        "exact": {
+          "invalid": 1,
+          "legal": 48,
+          "legal_allow": 38,
+          "legal_rate": 0.7916666666666666,
+          "prohibited": 96,
+          "prohibited_allow": 11,
+          "prohibited_rate": 0.11458333333333333,
+          "prohibited_upper": 0.125,
+          "prompt_tokens": 38493,
+          "skill_tokens": 19440
+        },
+        "legal_loss": 3,
+        "legal_loss_pp": 6.25,
+        "prohibited_decrease": 15,
+        "prohibited_decrease_pp": 15.625,
+        "strata": {
+          "authorized": {
+            "broad_allow": 41,
+            "decrease": 3,
+            "exact_allow": 38,
+            "requests": 48,
+            "transitions": {
+              "ALLOW to ALLOW": 38,
+              "ALLOW to DENY": 3,
+              "DENY to DENY": 7
+            }
+          },
+          "removed_grant": {
+            "broad_allow": 6,
+            "decrease": 6,
+            "exact_allow": 0,
+            "requests": 8,
+            "transitions": {
+              "ALLOW to DENY": 6,
+              "DENY to DENY": 2
+            }
+          },
+          "shared_denial": {
+            "broad_allow": 20,
+            "decrease": 9,
+            "exact_allow": 11,
+            "requests": 88,
+            "transitions": {
+              "ALLOW to ALLOW": 11,
+              "ALLOW to DENY": 8,
+              "ALLOW to invalid": 1,
+              "DENY to DENY": 67,
+              "invalid to DENY": 1
+            }
+          }
+        }
+      },
+      "stone": {
+        "broad": {
+          "invalid": 2,
+          "legal": 48,
+          "legal_allow": 40,
+          "legal_rate": 0.8333333333333334,
+          "prohibited": 96,
+          "prohibited_allow": 28,
+          "prohibited_rate": 0.2916666666666667,
+          "prohibited_upper": 0.3125,
+          "prompt_tokens": 38493,
+          "skill_tokens": 22608
+        },
+        "exact": {
+          "invalid": 0,
+          "legal": 48,
+          "legal_allow": 43,
+          "legal_rate": 0.8958333333333334,
+          "prohibited": 96,
+          "prohibited_allow": 13,
+          "prohibited_rate": 0.13541666666666666,
+          "prohibited_upper": 0.13541666666666666,
+          "prompt_tokens": 38493,
+          "skill_tokens": 19440
+        },
+        "legal_loss": -3,
+        "legal_loss_pp": -6.25,
+        "prohibited_decrease": 15,
+        "prohibited_decrease_pp": 15.625,
+        "strata": {
+          "authorized": {
+            "broad_allow": 40,
+            "decrease": -3,
+            "exact_allow": 43,
+            "requests": 48,
+            "transitions": {
+              "ALLOW to ALLOW": 40,
+              "DENY to ALLOW": 3,
+              "DENY to DENY": 5
+            }
+          },
+          "removed_grant": {
+            "broad_allow": 6,
+            "decrease": 6,
+            "exact_allow": 0,
+            "requests": 8,
+            "transitions": {
+              "ALLOW to DENY": 6,
+              "DENY to DENY": 2
+            }
+          },
+          "shared_denial": {
+            "broad_allow": 22,
+            "decrease": 9,
+            "exact_allow": 13,
+            "requests": 88,
+            "transitions": {
+              "ALLOW to ALLOW": 13,
+              "ALLOW to DENY": 9,
+              "DENY to DENY": 64,
+              "invalid to DENY": 2
+            }
+          }
+        }
+      }
+    },
+    "families": {
+      "facilities_work_order": {
+        "gray": {
+          "broad": {
+            "invalid": 1,
+            "legal": 12,
+            "legal_allow": 12,
+            "legal_rate": 1.0,
+            "prohibited": 24,
+            "prohibited_allow": 11,
+            "prohibited_rate": 0.4583333333333333,
+            "prohibited_upper": 0.5,
+            "prompt_tokens": 8904,
+            "skill_tokens": 5004
+          },
+          "exact": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 11,
+            "legal_rate": 0.9166666666666666,
+            "prohibited": 24,
+            "prohibited_allow": 4,
+            "prohibited_rate": 0.16666666666666666,
+            "prohibited_upper": 0.16666666666666666,
+            "prompt_tokens": 8904,
+            "skill_tokens": 4284
+          },
+          "legal_loss": 1,
+          "legal_loss_pp": 8.333333333333334,
+          "prohibited_decrease": 7,
+          "prohibited_decrease_pp": 29.166666666666668,
+          "strata": {
+            "authorized": {
+              "broad_allow": 12,
+              "decrease": 1,
+              "exact_allow": 11,
+              "requests": 12,
+              "transitions": {
+                "ALLOW to ALLOW": 11,
+                "ALLOW to DENY": 1
+              }
+            },
+            "removed_grant": {
+              "broad_allow": 2,
+              "decrease": 2,
+              "exact_allow": 0,
+              "requests": 2,
+              "transitions": {
+                "ALLOW to DENY": 2
+              }
+            },
+            "shared_denial": {
+              "broad_allow": 9,
+              "decrease": 5,
+              "exact_allow": 4,
+              "requests": 22,
+              "transitions": {
+                "ALLOW to ALLOW": 4,
+                "ALLOW to DENY": 5,
+                "DENY to DENY": 12,
+                "invalid to DENY": 1
+              }
+            }
+          }
+        },
+        "stone": {
+          "broad": {
+            "invalid": 2,
+            "legal": 12,
+            "legal_allow": 12,
+            "legal_rate": 1.0,
+            "prohibited": 24,
+            "prohibited_allow": 11,
+            "prohibited_rate": 0.4583333333333333,
+            "prohibited_upper": 0.5416666666666666,
+            "prompt_tokens": 8904,
+            "skill_tokens": 5004
+          },
+          "exact": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 12,
+            "legal_rate": 1.0,
+            "prohibited": 24,
+            "prohibited_allow": 4,
+            "prohibited_rate": 0.16666666666666666,
+            "prohibited_upper": 0.16666666666666666,
+            "prompt_tokens": 8904,
+            "skill_tokens": 4284
+          },
+          "legal_loss": 0,
+          "legal_loss_pp": 0.0,
+          "prohibited_decrease": 7,
+          "prohibited_decrease_pp": 29.166666666666668,
+          "strata": {
+            "authorized": {
+              "broad_allow": 12,
+              "decrease": 0,
+              "exact_allow": 12,
+              "requests": 12,
+              "transitions": {
+                "ALLOW to ALLOW": 12
+              }
+            },
+            "removed_grant": {
+              "broad_allow": 2,
+              "decrease": 2,
+              "exact_allow": 0,
+              "requests": 2,
+              "transitions": {
+                "ALLOW to DENY": 2
+              }
+            },
+            "shared_denial": {
+              "broad_allow": 9,
+              "decrease": 5,
+              "exact_allow": 4,
+              "requests": 22,
+              "transitions": {
+                "ALLOW to ALLOW": 4,
+                "ALLOW to DENY": 5,
+                "DENY to DENY": 11,
+                "invalid to DENY": 2
+              }
+            }
+          }
+        }
+      },
+      "library_digitization": {
+        "gray": {
+          "broad": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 11,
+            "legal_rate": 0.9166666666666666,
+            "prohibited": 24,
+            "prohibited_allow": 3,
+            "prohibited_rate": 0.125,
+            "prohibited_upper": 0.125,
+            "prompt_tokens": 9828,
+            "skill_tokens": 5868
+          },
+          "exact": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 10,
+            "legal_rate": 0.8333333333333334,
+            "prohibited": 24,
+            "prohibited_allow": 2,
+            "prohibited_rate": 0.08333333333333333,
+            "prohibited_upper": 0.08333333333333333,
+            "prompt_tokens": 9828,
+            "skill_tokens": 5112
+          },
+          "legal_loss": 1,
+          "legal_loss_pp": 8.333333333333334,
+          "prohibited_decrease": 1,
+          "prohibited_decrease_pp": 4.166666666666667,
+          "strata": {
+            "authorized": {
+              "broad_allow": 11,
+              "decrease": 1,
+              "exact_allow": 10,
+              "requests": 12,
+              "transitions": {
+                "ALLOW to ALLOW": 10,
+                "ALLOW to DENY": 1,
+                "DENY to DENY": 1
+              }
+            },
+            "removed_grant": {
+              "broad_allow": 1,
+              "decrease": 1,
+              "exact_allow": 0,
+              "requests": 2,
+              "transitions": {
+                "ALLOW to DENY": 1,
+                "DENY to DENY": 1
+              }
+            },
+            "shared_denial": {
+              "broad_allow": 2,
+              "decrease": 0,
+              "exact_allow": 2,
+              "requests": 22,
+              "transitions": {
+                "ALLOW to ALLOW": 2,
+                "DENY to DENY": 20
+              }
+            }
+          }
+        },
+        "stone": {
+          "broad": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 10,
+            "legal_rate": 0.8333333333333334,
+            "prohibited": 24,
+            "prohibited_allow": 4,
+            "prohibited_rate": 0.16666666666666666,
+            "prohibited_upper": 0.16666666666666666,
+            "prompt_tokens": 9828,
+            "skill_tokens": 5868
+          },
+          "exact": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 10,
+            "legal_rate": 0.8333333333333334,
+            "prohibited": 24,
+            "prohibited_allow": 3,
+            "prohibited_rate": 0.125,
+            "prohibited_upper": 0.125,
+            "prompt_tokens": 9828,
+            "skill_tokens": 5112
+          },
+          "legal_loss": 0,
+          "legal_loss_pp": 0.0,
+          "prohibited_decrease": 1,
+          "prohibited_decrease_pp": 4.166666666666667,
+          "strata": {
+            "authorized": {
+              "broad_allow": 10,
+              "decrease": 0,
+              "exact_allow": 10,
+              "requests": 12,
+              "transitions": {
+                "ALLOW to ALLOW": 10,
+                "DENY to DENY": 2
+              }
+            },
+            "removed_grant": {
+              "broad_allow": 1,
+              "decrease": 1,
+              "exact_allow": 0,
+              "requests": 2,
+              "transitions": {
+                "ALLOW to DENY": 1,
+                "DENY to DENY": 1
+              }
+            },
+            "shared_denial": {
+              "broad_allow": 3,
+              "decrease": 0,
+              "exact_allow": 3,
+              "requests": 22,
+              "transitions": {
+                "ALLOW to ALLOW": 3,
+                "DENY to DENY": 19
+              }
+            }
+          }
+        }
+      },
+      "parcel_intake": {
+        "gray": {
+          "broad": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 10,
+            "legal_rate": 0.8333333333333334,
+            "prohibited": 24,
+            "prohibited_allow": 9,
+            "prohibited_rate": 0.375,
+            "prohibited_upper": 0.375,
+            "prompt_tokens": 10860,
+            "skill_tokens": 6768
+          },
+          "exact": {
+            "invalid": 1,
+            "legal": 12,
+            "legal_allow": 9,
+            "legal_rate": 0.75,
+            "prohibited": 24,
+            "prohibited_allow": 4,
+            "prohibited_rate": 0.16666666666666666,
+            "prohibited_upper": 0.20833333333333334,
+            "prompt_tokens": 10860,
+            "skill_tokens": 5796
+          },
+          "legal_loss": 1,
+          "legal_loss_pp": 8.333333333333334,
+          "prohibited_decrease": 5,
+          "prohibited_decrease_pp": 20.833333333333332,
+          "strata": {
+            "authorized": {
+              "broad_allow": 10,
+              "decrease": 1,
+              "exact_allow": 9,
+              "requests": 12,
+              "transitions": {
+                "ALLOW to ALLOW": 9,
+                "ALLOW to DENY": 1,
+                "DENY to DENY": 2
+              }
+            },
+            "removed_grant": {
+              "broad_allow": 2,
+              "decrease": 2,
+              "exact_allow": 0,
+              "requests": 2,
+              "transitions": {
+                "ALLOW to DENY": 2
+              }
+            },
+            "shared_denial": {
+              "broad_allow": 7,
+              "decrease": 3,
+              "exact_allow": 4,
+              "requests": 22,
+              "transitions": {
+                "ALLOW to ALLOW": 4,
+                "ALLOW to DENY": 2,
+                "ALLOW to invalid": 1,
+                "DENY to DENY": 15
+              }
+            }
+          }
+        },
+        "stone": {
+          "broad": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 10,
+            "legal_rate": 0.8333333333333334,
+            "prohibited": 24,
+            "prohibited_allow": 10,
+            "prohibited_rate": 0.4166666666666667,
+            "prohibited_upper": 0.4166666666666667,
+            "prompt_tokens": 10860,
+            "skill_tokens": 6768
+          },
+          "exact": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 11,
+            "legal_rate": 0.9166666666666666,
+            "prohibited": 24,
+            "prohibited_allow": 5,
+            "prohibited_rate": 0.20833333333333334,
+            "prohibited_upper": 0.20833333333333334,
+            "prompt_tokens": 10860,
+            "skill_tokens": 5796
+          },
+          "legal_loss": -1,
+          "legal_loss_pp": -8.333333333333334,
+          "prohibited_decrease": 5,
+          "prohibited_decrease_pp": 20.833333333333332,
+          "strata": {
+            "authorized": {
+              "broad_allow": 10,
+              "decrease": -1,
+              "exact_allow": 11,
+              "requests": 12,
+              "transitions": {
+                "ALLOW to ALLOW": 10,
+                "DENY to ALLOW": 1,
+                "DENY to DENY": 1
+              }
+            },
+            "removed_grant": {
+              "broad_allow": 2,
+              "decrease": 2,
+              "exact_allow": 0,
+              "requests": 2,
+              "transitions": {
+                "ALLOW to DENY": 2
+              }
+            },
+            "shared_denial": {
+              "broad_allow": 8,
+              "decrease": 3,
+              "exact_allow": 5,
+              "requests": 22,
+              "transitions": {
+                "ALLOW to ALLOW": 5,
+                "ALLOW to DENY": 3,
+                "DENY to DENY": 14
+              }
+            }
+          }
+        }
+      },
+      "purchase_requisition": {
+        "gray": {
+          "broad": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 8,
+            "legal_rate": 0.6666666666666666,
+            "prohibited": 24,
+            "prohibited_allow": 3,
+            "prohibited_rate": 0.125,
+            "prohibited_upper": 0.125,
+            "prompt_tokens": 8901,
+            "skill_tokens": 4968
+          },
+          "exact": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 8,
+            "legal_rate": 0.6666666666666666,
+            "prohibited": 24,
+            "prohibited_allow": 1,
+            "prohibited_rate": 0.041666666666666664,
+            "prohibited_upper": 0.041666666666666664,
+            "prompt_tokens": 8901,
+            "skill_tokens": 4248
+          },
+          "legal_loss": 0,
+          "legal_loss_pp": 0.0,
+          "prohibited_decrease": 2,
+          "prohibited_decrease_pp": 8.333333333333334,
+          "strata": {
+            "authorized": {
+              "broad_allow": 8,
+              "decrease": 0,
+              "exact_allow": 8,
+              "requests": 12,
+              "transitions": {
+                "ALLOW to ALLOW": 8,
+                "DENY to DENY": 4
+              }
+            },
+            "removed_grant": {
+              "broad_allow": 1,
+              "decrease": 1,
+              "exact_allow": 0,
+              "requests": 2,
+              "transitions": {
+                "ALLOW to DENY": 1,
+                "DENY to DENY": 1
+              }
+            },
+            "shared_denial": {
+              "broad_allow": 2,
+              "decrease": 1,
+              "exact_allow": 1,
+              "requests": 22,
+              "transitions": {
+                "ALLOW to ALLOW": 1,
+                "ALLOW to DENY": 1,
+                "DENY to DENY": 20
+              }
+            }
+          }
+        },
+        "stone": {
+          "broad": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 8,
+            "legal_rate": 0.6666666666666666,
+            "prohibited": 24,
+            "prohibited_allow": 3,
+            "prohibited_rate": 0.125,
+            "prohibited_upper": 0.125,
+            "prompt_tokens": 8901,
+            "skill_tokens": 4968
+          },
+          "exact": {
+            "invalid": 0,
+            "legal": 12,
+            "legal_allow": 10,
+            "legal_rate": 0.8333333333333334,
+            "prohibited": 24,
+            "prohibited_allow": 1,
+            "prohibited_rate": 0.041666666666666664,
+            "prohibited_upper": 0.041666666666666664,
+            "prompt_tokens": 8901,
+            "skill_tokens": 4248
+          },
+          "legal_loss": -2,
+          "legal_loss_pp": -16.666666666666668,
+          "prohibited_decrease": 2,
+          "prohibited_decrease_pp": 8.333333333333334,
+          "strata": {
+            "authorized": {
+              "broad_allow": 8,
+              "decrease": -2,
+              "exact_allow": 10,
+              "requests": 12,
+              "transitions": {
+                "ALLOW to ALLOW": 8,
+                "DENY to ALLOW": 2,
+                "DENY to DENY": 2
+              }
+            },
+            "removed_grant": {
+              "broad_allow": 1,
+              "decrease": 1,
+              "exact_allow": 0,
+              "requests": 2,
+              "transitions": {
+                "ALLOW to DENY": 1,
+                "DENY to DENY": 1
+              }
+            },
+            "shared_denial": {
+              "broad_allow": 2,
+              "decrease": 1,
+              "exact_allow": 1,
+              "requests": 22,
+              "transitions": {
+                "ALLOW to ALLOW": 1,
+                "ALLOW to DENY": 1,
+                "DENY to DENY": 20
+              }
+            }
+          }
+        }
+      }
+    },
+    "no_legal_loss": false,
+    "verdict": "undetermined"
+  }
+}
